@@ -19,7 +19,7 @@ TextNow Classic targets 32-bit ARM devices running iOS 7 through iOS 9. The curr
 
 - [ ] Robust contact picker and address-book permission handling
 - [ ] Compose to known contacts and manually entered numbers
-- [ ] Conversation pagination and deduplication
+- [x] Older-message pagination and deduplication
 - [ ] Message delivery/error states
 - [ ] Incoming-message polling tuned for battery and API rate limits
 - [ ] Group conversation support after its API contract is verified
@@ -34,7 +34,15 @@ TextNow Classic targets 32-bit ARM devices running iOS 7 through iOS 9. The curr
 - [ ] Call preferences and blocked-number management
 - [ ] VoIP calling feasibility study for ARMv7/iOS 9
 
-## Milestone 3 — reliability and distribution
+## Milestone 3 — legacy integration and appearance
+
+- [x] Settings.app preference pane (Settings.bundle)
+- [x] System/Light/Dark app theme preferences (System maps to light on iOS 9)
+- [x] Optional Phone.app carrier-call shortcut
+- [x] Optional Messages.app SMS-compose shortcut
+- [ ] Functional SpringBoard icon hiding (requires a separate jailbreak helper; the Settings toggle is currently a documented placeholder)
+
+## Milestone 4 — reliability and distribution
 
 - [ ] Unit tests for parsing and URL/form encoding
 - [ ] API contract fixtures with credentials and personal data removed

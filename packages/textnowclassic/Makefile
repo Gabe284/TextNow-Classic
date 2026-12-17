@@ -14,11 +14,13 @@ TextNowClassic_FILES = \
 	TNInboxViewController.m \
 	TNThreadViewController.m \
 	TNSettingsViewController.m \
+	TNTheme.m \
 	TNVoiPService.m \
 	TNVoiPViewController.m
 
 TextNowClassic_FRAMEWORKS = UIKit Foundation Security QuartzCore
 TextNowClassic_CFLAGS = -fobjc-arc -Wall -Wno-deprecated-declarations
+TextNowClassic_RESOURCE_DIRS = Resources
 TextNowClassic_INSTALL_PATH = /Applications
 
 include $(THEOS_MAKE_PATH)/application.mk

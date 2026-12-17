@@ -1,0 +1,9 @@
+Package: com.gabe284.textnowclassic
+Name: TextNow Classic
+Version: 0.1.0
+Architecture: iphoneos-arm
+Description: Unofficial native TextNow messaging client for legacy 32-bit iOS.
+Maintainer: TextNow Classic contributors
+Author: TextNow Classic contributors
+Section: Applications
+Depends: firmware (>= 7.0), firmware (<< 10.0)

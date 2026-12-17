@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>PreferenceSpecifiers</key>
+  <array>
+    <dict>
+      <key>Type</key><string>PSGroupSpecifier</string>
+      <key>Title</key><string>Appearance</string>
+      <key>FooterText</key><string>System follows the device appearance where supported. On iOS 9, System uses the standard light appearance because the operating system has no native dark-mode setting.</string>
+    </dict>
+    <dict>
+      <key>Type</key><string>PSMultiValueSpecifier</string>
+      <key>Title</key><string>App Theme</string>
+      <key>Key</key><string>TNTheme</string>
+      <key>DefaultValue</key><string>system</string>
+      <key>Titles</key><array><string>System</string><string>Light</string><string>Dark</string></array>
+      <key>Values</key><array><string>system</string><string>light</string><string>dark</string></array>
+    </dict>
+    <dict>
+      <key>Type</key><string>PSGroupSpecifier</string>
+      <key>Title</key><string>Stock App Integration</string>
+      <key>FooterText</key><string>These options enable shortcuts to the device's Phone and Messages apps. TextNow internet-based calls and messages do not become carrier calls or native SMS, and cannot be inserted into the stock apps' histories.</string>
+    </dict>
+    <dict>
+      <key>Type</key><string>PSSwitchSpecifier</string>
+      <key>Title</key><string>Phone.app Shortcuts</string>
+      <key>Key</key><string>TNIntegratePhoneApp</string>
+      <key>DefaultValue</key><false/>
+    </dict>
+    <dict>
+      <key>Type</key><string>PSSwitchSpecifier</string>
+      <key>Title</key><string>Messages.app Shortcuts</string>
+      <key>Key</key><string>TNIntegrateMessagesApp</string>
+      <key>DefaultValue</key><false/>
+    </dict>
+    <dict>
+      <key>Type</key><string>PSGroupSpecifier</string>
+      <key>Title</key><string>Home Screen</string>
+      <key>FooterText</key><string>iOS 9 has no public API for an app to hide its own SpringBoard icon. This preference records your choice for a future compatible jailbreak helper; changing it alone will not hide or uninstall the app.</string>
+    </dict>
+    <dict>
+      <key>Type</key><string>PSSwitchSpecifier</string>
+      <key>Title</key><string>Hide TextNow Classic Icon</string>
+      <key>Key</key><string>TNHideAppIcon</string>
+      <key>DefaultValue</key><false/>
+    </dict>
+  </array>
+</dict>
+</plist>

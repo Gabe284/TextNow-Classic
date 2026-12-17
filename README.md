@@ -69,3 +69,14 @@ For iOS 9, a browser-based WebRTC implementation should not be assumed to provid
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+## Advanced Settings.app preferences
+
+The app includes a Settings bundle at `Settings > TextNow Classic` with:
+
+- **Theme:** System, Light, or Dark. iOS 7–9 has no native system dark appearance, so System resolves to the platform's standard light appearance; Light and Dark are explicit app themes.
+- **Phone.app shortcuts:** adds a carrier-call action to a conversation's More menu using the `tel:` URL scheme.
+- **Messages.app shortcuts:** adds a compose action using the `sms:` URL scheme.
+- **Hide TextNow Classic Icon:** the preference is exposed and persisted, but is currently a placeholder. iOS 9 provides no public API for an app to hide its own SpringBoard icon; making this functional requires a separately installed, version-compatible jailbreak SpringBoard helper. Toggling it does not hide or uninstall the app.
+
+Phone/Messages shortcuts launch the stock apps only. They do not route TextNow VoIP calls through the carrier, import TextNow conversations into Messages, or add TextNow activity to the stock call/SMS databases. The app's own Settings screen mirrors the theme and stock-app shortcut controls.

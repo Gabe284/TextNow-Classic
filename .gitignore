@@ -1,0 +1,26 @@
+# Theos outputs
+.theos/
+.theos-*
+.build/
+obj/
+packages/
+*.deb
+*.ipa
+*.dSYM/
+*.dSYM.zip
+
+# Local toolchain and editor files
+.DS_Store
+.idea/
+.vscode/
+*.xcuserstate
+*.mode1v3
+*.mode2v3
+*.perspectivev3
+
+# Local signing material and secrets
+*.p12
+*.mobileprovision
+*.provisionprofile
+.env
+.env.*

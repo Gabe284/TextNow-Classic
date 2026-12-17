@@ -2,6 +2,7 @@
 #import "TNAPIClient.h"
 #import "TNLoginViewController.h"
 #import "TNInboxViewController.h"
+#import "TNTheme.h"
 
 @implementation TNAppDelegate
 
@@ -18,7 +19,14 @@
         }];
     }
     [self.window makeKeyAndVisible];
+    [TNTheme applyToWindow:self.window];
+    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(applicationDidBecomeActive:) name:UIApplicationDidBecomeActiveNotification object:nil];
     return YES;
+}
+
+- (void)applicationDidBecomeActive:(NSNotification *)notification {
+    [[NSUserDefaults standardUserDefaults] synchronize];
+    [TNTheme applyToWindow:self.window];
 }
 
 - (void)sessionEnded:(NSNotification *)notification {
@@ -31,12 +39,14 @@
     login.loginSucceeded = ^{ [weakSelf showInbox]; };
     UINavigationController *navigation = [[UINavigationController alloc] initWithRootViewController:login];
     self.window.rootViewController = navigation;
+    [TNTheme applyToWindow:self.window];
 }
 
 - (void)showInbox {
     TNInboxViewController *inbox = [[TNInboxViewController alloc] initWithStyle:UITableViewStylePlain];
     UINavigationController *navigation = [[UINavigationController alloc] initWithRootViewController:inbox];
     self.window.rootViewController = navigation;
+    [TNTheme applyToWindow:self.window];
 }
 
 @end

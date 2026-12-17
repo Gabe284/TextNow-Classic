@@ -1,6 +1,7 @@
 #import "TNThreadViewController.h"
 #import "TNAPIClient.h"
 #import "TNVoiPViewController.h"
+#import "TNTheme.h"
 
 @interface TNThreadViewController () <UITableViewDataSource, UITableViewDelegate, UITextFieldDelegate>
 @property (nonatomic, strong) UITableView *tableView;
@@ -22,7 +23,7 @@
 - (void)viewDidLoad {
     [super viewDidLoad];
     self.title = self.displayName.length ? self.displayName : self.contactValue;
-    self.view.backgroundColor = [UIColor whiteColor];
+    self.view.backgroundColor = [TNTheme backgroundColor];
     self.messages = [NSMutableArray array];
     self.hasMoreHistory = YES;
 
@@ -58,7 +59,7 @@
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(keyboardWillShow:) name:UIKeyboardWillShowNotification object:nil];
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(keyboardWillHide:) name:UIKeyboardWillHideNotification object:nil];
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(applicationDidBecomeActive:) name:UIApplicationDidBecomeActiveNotification object:nil];
-    self.navigationItem.rightBarButtonItem = [[UIBarButtonItem alloc] initWithTitle:@"Call" style:UIBarButtonItemStylePlain target:self action:@selector(callTapped)];
+    self.navigationItem.rightBarButtonItem = [[UIBarButtonItem alloc] initWithTitle:@"More" style:UIBarButtonItemStylePlain target:self action:@selector(showCallMenu)];
     [self layoutControls];
 }
 
@@ -254,6 +255,30 @@
     }];
 }
 
+- (void)showCallMenu {
+    UIAlertController *menu = [UIAlertController alertControllerWithTitle:self.displayName ?: self.contactValue message:nil preferredStyle:UIAlertControllerStyleActionSheet];
+    [menu addAction:[UIAlertAction actionWithTitle:@"TextNow Voice Call" style:UIAlertActionStyleDefault handler:^(UIAlertAction *action) { [self callTapped]; }]];
+
+    NSUserDefaults *preferences = [NSUserDefaults standardUserDefaults];
+    if ([preferences boolForKey:@"TNIntegratePhoneApp"]) {
+        [menu addAction:[UIAlertAction actionWithTitle:@"Call with Phone.app (carrier)" style:UIAlertActionStyleDefault handler:^(UIAlertAction *action) {
+            NSString *number = [self.contactValue stringByAddingPercentEscapesUsingEncoding:NSUTF8StringEncoding];
+            NSURL *url = [NSURL URLWithString:[NSString stringWithFormat:@"tel://%@", number ?: @""]];
+            if (url && [[UIApplication sharedApplication] canOpenURL:url]) [[UIApplication sharedApplication] openURL:url];
+        }]];
+    }
+    if ([preferences boolForKey:@"TNIntegrateMessagesApp"]) {
+        [menu addAction:[UIAlertAction actionWithTitle:@"Compose in Messages.app (SMS)" style:UIAlertActionStyleDefault handler:^(UIAlertAction *action) {
+            NSString *number = [self.contactValue stringByAddingPercentEscapesUsingEncoding:NSUTF8StringEncoding];
+            NSURL *url = [NSURL URLWithString:[NSString stringWithFormat:@"sms:%@", number ?: @""]];
+            if (url && [[UIApplication sharedApplication] canOpenURL:url]) [[UIApplication sharedApplication] openURL:url];
+        }]];
+    }
+    [menu addAction:[UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:nil]];
+    menu.popoverPresentationController.barButtonItem = self.navigationItem.rightBarButtonItem;
+    [self presentViewController:menu animated:YES completion:nil];
+}
+
 - (void)callTapped {
     TNVoIPViewController *controller = [[TNVoIPViewController alloc] init];
     controller.contactValue = self.contactValue;
@@ -307,12 +332,12 @@
     cell.textLabel.numberOfLines = 0;
     cell.textLabel.font = [UIFont systemFontOfSize:15.0];
     cell.textLabel.textAlignment = direction == 2 ? NSTextAlignmentRight : NSTextAlignmentLeft;
-    cell.textLabel.textColor = [UIColor darkTextColor];
+    cell.textLabel.textColor = [TNTheme primaryTextColor];
     id date = message[@"date"] ?: message[@"created_at"];
     cell.detailTextLabel.text = [date isKindOfClass:[NSString class]] ? date : @"";
     cell.detailTextLabel.textAlignment = direction == 2 ? NSTextAlignmentRight : NSTextAlignmentLeft;
     cell.detailTextLabel.font = [UIFont systemFontOfSize:10.0];
-    cell.detailTextLabel.textColor = [UIColor grayColor];
+    cell.detailTextLabel.textColor = [TNTheme secondaryTextColor];
     cell.selectionStyle = UITableViewCellSelectionStyleNone;
     return cell;
 }

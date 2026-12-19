@@ -86,10 +86,10 @@ jobs:
           mkdir -p dist
           docker run --rm \
             -u "$(id -u):$(id -g)" \
-            -e HOME=/home/builder \
+            -e HOME=/tmp/textnow-classic-home \
             -v "$GITHUB_WORKSPACE:/work" -w /work/packages/textnowclassic \
             textnow-classic-build:ci \
-            bash -lc 'make clean package FINALPACKAGE=1'
+            bash -lc 'mkdir -p "$HOME/.cache/clang/ModuleCache" && make clean package FINALPACKAGE=1'
 
           find packages/textnowclassic/packages -maxdepth 1 -type f -name '*.deb' -exec cp -f {} dist/ \;
           APP_PATH="$(find packages/textnowclassic/.theos -type d -name 'TextNowClassic.app' -print -quit)"

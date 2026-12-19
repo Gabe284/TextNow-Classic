@@ -60,3 +60,17 @@ TextNow Classic targets 32-bit ARM devices running iOS 7 through iOS 9. The curr
 - Never disable TLS validation or bypass account security controls.
 - Keep TextNow network logic behind one API client so endpoint changes do not spread through UI code.
 - Treat unsupported endpoints as unavailable; do not display fake successful states.
+
+## Proposed architecture — optional jailbreak integration
+
+Target design: keep one shared TextNow Classic application for stock and jailbroken devices. Add an optional, separately packaged jailbreak companion only for capabilities that genuinely require jailbreak privileges. This is a proposed direction; no companion package, daemon, or integration API exists yet.
+
+- [ ] Define a versioned app-to-helper capability API, including protocol version, helper health, and supported capability flags.
+- [ ] Detect a compatible, functioning helper rather than enabling privileged features from a jailbreak heuristic alone.
+- [ ] Keep Phone integration distinct from the current carrier `tel:` shortcut; investigate the iOS 9 telephony integration boundary before choosing hooks or APIs.
+- [ ] Keep Messages integration distinct from the current `sms:` compose shortcut; investigate safe, supported message handoff and any system database implications.
+- [ ] Implement icon hiding as a separate SpringBoard-level capability, with a recovery path that does not make the app inaccessible.
+- [ ] Keep the main app fully usable when the helper is absent, outdated, disabled, or crashes.
+- [ ] Build and package the optional helper independently for compatible rootful jailbreak environments; do not duplicate the main app target.
+
+Until these tasks are complete, the existing Phone and Messages switches are shortcut preferences only, and the Hide Icon preference remains a nonfunctional placeholder.

@@ -35,29 +35,37 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p /tmp/textnow-classic-source
-          cat source/archive.part-*.b64 | tr -d '\r\n ' | base64 --decode > /tmp/textnow-classic-source.tar.gz
-          echo "c89abcacfe14ce20378a473812619516076faf662b0689e3fbce77f5adf9cf4f  /tmp/textnow-classic-source.tar.gz" | sha256sum --check
-          tar -xzf /tmp/textnow-classic-source.tar.gz -C /tmp/textnow-classic-source
-          test -d /tmp/textnow-classic-source/textnow-classic/packages/textnowclassic
-          rsync -a --exclude='.github/' --exclude='README.md' --exclude='docs/' /tmp/textnow-classic-source/textnow-classic/. "$GITHUB_WORKSPACE/"
+          shopt -s nullglob
+          archive_parts=(source/archive.part-*.b64)
 
-          # Remove temporary archive fragments after the actual files are expanded.
-          rm -f source/archive.part-*.b64
-          rmdir source 2>/dev/null || true
+          if (( ${#archive_parts[@]} > 0 )); then
+            mkdir -p /tmp/textnow-classic-source
+            cat "${archive_parts[@]}" | tr -d '\r\n ' | base64 --decode > /tmp/textnow-classic-source.tar.gz
+            echo "c89abcacfe14ce20378a473812619516076faf662b0689e3fbce77f5adf9cf4f  /tmp/textnow-classic-source.tar.gz" | sha256sum --check
+            tar -xzf /tmp/textnow-classic-source.tar.gz -C /tmp/textnow-classic-source
+            test -d /tmp/textnow-classic-source/textnow-classic/packages/textnowclassic
+            rsync -a --exclude='.github/' --exclude='README.md' --exclude='docs/' /tmp/textnow-classic-source/textnow-classic/. "$GITHUB_WORKSPACE/"
 
-          # On a push to main, persist the expanded application files in Git.
-          # Pull-request builds use the expanded working tree but never push commits.
-          if [[ "${GITHUB_EVENT_NAME}" == "push" ]]; then
-            git add -A
-            if ! git diff --cached --quiet; then
-              git config user.name "github-actions[bot]"
-              git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-              git commit -m "Expand ARMv7 application source scaffold"
-              git push origin "HEAD:${GITHUB_REF_NAME}"
+            # Remove temporary archive fragments after the actual files are expanded.
+            rm -f "${archive_parts[@]}"
+            rmdir source 2>/dev/null || true
+
+            # Persist the one-time source expansion on push builds, never on PR builds.
+            if [[ "${GITHUB_EVENT_NAME}" == "push" ]]; then
+              git add -A
+              if ! git diff --cached --quiet; then
+                git config user.name "github-actions[bot]"
+                git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+                git commit -m "Expand ARMv7 application source scaffold"
+                git push origin "HEAD:${GITHUB_REF_NAME}"
+              fi
             fi
+          else
+            # The archive is intentionally removed after the initial source import.
+            # Later builds use the already-expanded source tree committed to Git.
+            test -d packages/textnowclassic || { echo "Neither starter archive nor expanded app source tree exists"; exit 1; }
+            echo "Starter archive absent; using the committed application source tree."
           fi
-
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
 
@@ -80,7 +88,7 @@ jobs:
             -u "$(id -u):$(id -g)" \
             -e HOME=/home/builder \
             -v "$GITHUB_WORKSPACE:/work" -w /work/packages/textnowclassic \
-            textnow-classic-build \
+            textnow-classic-build:ci \
             bash -lc 'make clean package FINALPACKAGE=1'
 
           find packages/textnowclassic/packages -maxdepth 1 -type f -name '*.deb' -exec cp -f {} dist/ \;
